@@ -1,0 +1,43 @@
+S02 AUDIO SPOTTING PASS — 28 October 2026
+
+MUSIC
+Long Note Two — Kevin MacLeod (incompetech.com), ISRC USUAN1100420.
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100420
+Lightless Dawn — Kevin MacLeod (incompetech.com), ISRC USUAN1100655.
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100655
+Both licensed under Creative Commons Attribution 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Edits: excerpts, EQ, loudness matching and 2-second loop crossfades.
+Long Note Two: Arrival chapter. Lightless Dawn: Awakening and Threshold chapters.
+Include both music credits in released builds and videos.
+
+RECORDED FOLEY — CC0
+Metal gate opening — JW_Audio (Freesound 827210), used for left hinge; slowed and filtered to fit 4.5-second movement.
+https://freesound.org/people/JW_Audio/sounds/827210/
+Metal_Gate_01.wav — SilentStrikeZ (Freesound 389646), opening excerpt used for right hinge; trimmed, EQ and fades.
+https://freesound.org/people/SilentStrikeZ/sounds/389646/
+Epic Metal Gate.flac — qubodup (Freesound 184935), edited short settling mechanism.
+https://freesound.org/people/qubodup/sounds/184935/
+Wooden Door Knock — FrostyFrost (Freesound 348371), isolated single thick-door knock; short echo, EQ and fades.
+https://freesound.org/people/FrostyFrost/sounds/348371/
+Wet Footsteps — NachtmahrTV (Freesound 553241), three isolated steps layered with a hard-sole recording.
+https://freesound.org/people/NachtmahrTV/sounds/553241/
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Publicly linked high-quality previews were used. Source pages and URLs are archived in Backups/S02_Audio_Sources_20261028.
+
+DESIGNED MAGICAL / INTERACTION CUES — CC0
+Kenney Sci-fi Sounds: forceField_000/001/002 and engineCircular_000, pitched/EQ/trimmed for the gate energy.
+https://kenney.nl/assets/sci-fi-sounds
+https://opengameart.org/content/sci-fi-sounds
+Kenney RPG Audio, Interface Sounds and Impact Sounds: glass, confirmation/retry, metal latch, metal impact and hard-surface footstep layers.
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/impact-sounds
+Included Kenney license files apply. All retained source audio is outside Assets in Backups.
+
+WEATHER
+Rain and thunder: Caesar, Sundbyberg, Sweden (2006), public domain.
+https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg
+Wind and foliage: existing licensed Flooded Grounds assets.
+
+Spot/processing_manifest.json lists source files, filters, durations and peak levels for every prepared cue.

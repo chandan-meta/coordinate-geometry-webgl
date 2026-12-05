@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>The Mathematician’s Haunted Mansion</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23091427' d='M0 0h32v32H0z'/%3E%3Cpath fill='%233eaaff' stroke='%23a0eeff' d='M16 2L6 16l10 14 10-14zM6 16h20M16 2v28'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--gold:#efc786;--cream:#fff3d8;--foot:36px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#05080e;color:var(--cream);font:16px/1.45 system-ui,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#05080e;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage{position:relative;display:grid;place-items:center;container-type:size;min-height:0}
+canvas{width:min(100%,177.77778cqh);height:auto;aspect-ratio:16/9;display:block;background:black;touch-action:none;outline:none}
+#cover{position:absolute;inset:0;display:grid;align-items:center;justify-items:end;background:linear-gradient(90deg,rgba(3,6,12,.02) 10%,rgba(4,9,19,.22) 39%,rgba(4,9,19,.95) 76%),url('Build/826fe68c1046a84250de.gate.jpg') 40% center/cover no-repeat;overflow:auto}
+article{text-align:center;width:min(53%,44rem);padding:clamp(12px,4vh,45px) clamp(18px,4vw,70px);margin-right:max(1vw,calc((100vw - 1680px)/2));text-shadow:0 2px 16px #000}
+.crest{width:min(15vh,6.5rem);filter:drop-shadow(0 0 16px #209cf872)}
+.eyebrow{color:var(--gold);font-size:clamp(.68rem,1vw,.88rem);font-weight:600;letter-spacing:.26em;text-transform:uppercase;margin:1em 0}
+h1{font:normal clamp(1.65rem,min(4vw,8vh),4.15rem)/1.09 Georgia,serif;margin:.25em 0 .45em;letter-spacing:-.025em}
+.tag{font:italic clamp(.95rem,1.35vw,1.35rem)/1.5 Georgia,serif;color:#d2dded;margin:.6em auto 1.7em}
+button{cursor:pointer;color:inherit;font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #86daff;outline-offset:3px}
+.primary{border:1px solid #ffe7b1;background:linear-gradient(#f5d99f,#d7a861);color:#231b14;font:600 1.15rem Georgia,serif;letter-spacing:.025em;padding:.7em 2em;min-width:12rem;box-shadow:inset 0 0 0 3px #77522275,0 8px 30px #0007}
+.primary:hover{filter:brightness(1.13)}
+#status{font-size:.91rem;margin:1.2em auto 0;color:#d5dfeb;max-width:30rem;overflow-wrap:anywhere}
+progress{display:block;appearance:none;width:min(100%,21rem);height:8px;margin:1.5em auto;background:#253346;border:0;accent-color:var(--gold)}
+progress::-webkit-progress-bar{background:#253346}progress::-webkit-progress-value{background:var(--gold)}progress::-moz-progress-bar{background:var(--gold)}
+footer{height:var(--foot);display:flex;justify-content:space-between;align-items:center;padding:0 .8rem;gap:.5rem;background:#0a111d;border-top:1px solid #80664480;font:13px Georgia,serif;color:#d5c6a8}
+footer span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#fullscreen{display:flex;align-items:center;gap:.55em;flex:none;background:none;border:none;padding:.34em .55em;color:#fff1cc;font:500 13px system-ui,sans-serif}
+#fullscreen:hover{background:#23324a}
+@media(max-aspect-ratio:1/1){
+ #cover{background:linear-gradient(0deg,#040913 1%,#040913dd 47%,#04091335 95%),url('Build/826fe68c1046a84250de.gate.jpg') 27% top/cover;align-items:end;justify-items:center}
+ article{width:100%;margin:0;padding-bottom:8vh}
+ h1{font-size:clamp(1.8rem,8.6vw,3.4rem)}
+ .tag{font-size:1.05rem}
+}
+@media(max-height:540px){.crest,.tag{display:none}.eyebrow{margin:0 0 .6em}article{padding-block:12px}#status{margin-top:.7em}h1{font-size:clamp(1.45rem,6.8vh,2.3rem)}}
+@media(max-height:360px){.eyebrow{display:none}.primary{padding:.45em 1.5em}}
+#review-choice{margin:1rem auto 0;font-size:.87rem;max-width:27rem}
+#record-start,#save-recording{background:#17283b;color:#ffe3ae;border:1px solid #b7955d;padding:.35rem .65rem;font:600 .9rem system-ui,sans-serif}
+#record-start{padding:.6rem 1rem}
+#review-choice p{margin:.5rem 0}
+#record-tools{display:flex;gap:.6rem;align-items:center;flex:1;min-width:0;font:13px system-ui,sans-serif}
+#save-recording{flex:none;padding:.18rem .6rem}
+#sound-level{width:min(12vw,120px)}
+@media(max-width:620px){#sound-level{display:none}footer:has(#record-tools:not([hidden])) #fullscreen span{display:none}}
+</style>
+</head>
+<body>
+<main id="player">
+ <div id="stage">
+  <canvas id="unity-canvas" width="1280" height="720" tabindex="-1" aria-label="The Mathematician’s Haunted Mansion game. Click or tap to interact."></canvas>
+  <section id="cover" aria-labelledby="title">
+   <article>
+    <svg class="crest" viewBox="0 0 100 86" aria-hidden="true" fill="none">
+     <g stroke="#e8c581" stroke-width="1.5"><circle cx="50" cy="43" r="39"/><circle cx="50" cy="43" r="19"/><ellipse cx="50" cy="43" rx="44" ry="18" transform="rotate(-30 50 43)"/><ellipse cx="50" cy="43" rx="40" ry="15" transform="rotate(27 50 43)"/></g>
+     <path d="M50 28 41 43 50 58 59 43Z" fill="#258bf4" stroke="#bdf4ff"/><path d="m50 28 9 15h-9Z" fill="#a5f7ff"/><path d="M41 43h9v15Z" fill="#58eaff"/>
+    </svg>
+    <div class="eyebrow">Coordinate Geometry</div>
+    <h1 id="title">The Mathematician’s<br>Haunted Mansion</h1>
+    <p class="tag">Every point has a place. Every clue has a solution.</p>
+    <button class="primary" id="start" type="button">Enter the mansion</button>
+    <div id="review-choice" hidden>
+     <button id="record-start" type="button">Play and record locally</button>
+     <p>Records the game picture and sound in this tab. No microphone, input log or upload. Save the video before closing or refreshing.</p>
+    </div>
+    <button class="primary" id="retry" type="button" hidden>Try again</button>
+    <progress id="progress" aria-label="Game loading" max="100" value="0" hidden></progress>
+    <p id="status" role="status" aria-live="polite">Turn on sound for the story.</p>
+    <noscript>Enable JavaScript to play this game.</noscript>
+   </article>
+  </section>
+ </div>
+ <footer>
+  <span id="hint">Click or tap to play</span>
+  <div id="record-tools" hidden>
+   <span id="record-status">Waiting for the game</span>
+   <meter id="sound-level" min="0" max="1" value="0" aria-label="Game sound level"></meter>
+   <button id="save-recording" type="button" disabled>Save recording</button>
+  </div>
+  <button id="fullscreen" type="button" hidden><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg><span>Full screen</span></button>
+ </footer>
+</main>
+<script type="application/json" id="build">{"companyName":"DefaultCompany","productName":"AI COORDINATE GEOMETRY","productVersion":"0.1.0","loader":"Build/2a17043af4cbdefbb152.loader.js","frameworkUrl":"Build/05e81a5cabe8101c87fc.framework.js","data":{"url":"Build/dfc57cd3ea5a4dc8890f8bc59267cdfecff60645165451ec61686dadd758956e.data","size":458698298,"unpacked":536166615,"fallback":true,"parts":[{"sha":"bb44b23fcdbdf37f59d46371193175f1efff5b5bd1c2240bcfd471afaa2e52e5","size":16777216,"url":"Build/bb44b23fcdbdf37f59d46371193175f1efff5b5bd1c2240bcfd471afaa2e52e5.bin"},{"sha":"b8d539c80c6ce1b220bc432bf121226b067a538676216a737ba3425bc4ff186b","size":16777216,"url":"Build/b8d539c80c6ce1b220bc432bf121226b067a538676216a737ba3425bc4ff186b.bin"},{"sha":"f7acbcac83e29862a3c5c93af6f549e139b8a70f88677453e8f21c946fd1716d","size":16777216,"url":"Build/f7acbcac83e29862a3c5c93af6f549e139b8a70f88677453e8f21c946fd1716d.bin"},{"sha":"d7beb5dd10298092cc13d8355134a5dd1df2f5eb62419c262915782c2a6dfbe8","size":16777216,"url":"Build/d7beb5dd10298092cc13d8355134a5dd1df2f5eb62419c262915782c2a6dfbe8.bin"},{"sha":"47302de310c6d26a1d8801667bf6ba57fdf75810e12ab6f7de03211e0044283d","size":16777216,"url":"Build/47302de310c6d26a1d8801667bf6ba57fdf75810e12ab6f7de03211e0044283d.bin"},{"sha":"ef8779c43c578192d127c4d35d9ff1106d2cd127d6423739a4979e88126626df","size":16777216,"url":"Build/ef8779c43c578192d127c4d35d9ff1106d2cd127d6423739a4979e88126626df.bin"},{"sha":"f6363d6dac2a8b729776f14a28485d0aed64af70161539b6bd4d6e8853bdc0df","size":16777216,"url":"Build/f6363d6dac2a8b729776f14a28485d0aed64af70161539b6bd4d6e8853bdc0df.bin"},{"sha":"f336e5359ec7be7e2b1c4d2f348a57bc358f847fe2b42824f825eb11d33203ba","size":16777216,"url":"Build/f336e5359ec7be7e2b1c4d2f348a57bc358f847fe2b42824f825eb11d33203ba.bin"},{"sha":"7f25f3ba0b915f68033afa0b6a0d8f87637c9b16c9117dc8968575a07817364e","size":16777216,"url":"Build/7f25f3ba0b915f68033afa0b6a0d8f87637c9b16c9117dc8968575a07817364e.bin"},{"sha":"b023ba7488ac04e80b36b9c117deebb744af79db3e8da285e555344220951a68","size":16777216,"url":"Build/b023ba7488ac04e80b36b9c117deebb744af79db3e8da285e555344220951a68.bin"},{"sha":"0661578eba213ae4f8651b531b3993491d34d4e1709599a31dc8a1ec78620b35","size":16777216,"url":"Build/0661578eba213ae4f8651b531b3993491d34d4e1709599a31dc8a1ec78620b35.bin"},{"sha":"5811a2a09d8248f457f58395483becaf295b366a062fc1e804a357655be66d4d","size":16777216,"url":"Build/5811a2a09d8248f457f58395483becaf295b366a062fc1e804a357655be66d4d.bin"},{"sha":"156f0134300455042188f1178f8e7feb4fb5dd74b961152184ef5ca5eab23a3d","size":16777216,"url":"Build/156f0134300455042188f1178f8e7feb4fb5dd74b961152184ef5ca5eab23a3d.bin"},{"sha":"6a095f35d6dbacb2dec9b030709cfb7ada2a14ed8208437605dc4b9d4e4c0d45","size":16777216,"url":"Build/6a095f35d6dbacb2dec9b030709cfb7ada2a14ed8208437605dc4b9d4e4c0d45.bin"},{"sha":"b73673d9b099c64ebe1771b4d67e8cd3c5c4a3a7dcb18cb47e4006bf6b863ec7","size":16777216,"url":"Build/b73673d9b099c64ebe1771b4d67e8cd3c5c4a3a7dcb18cb47e4006bf6b863ec7.bin"},{"sha":"6ed54635a438925d575a78662aeaa293c2350702c4e20a7e8ab2bd34688981f5","size":16777216,"url":"Build/6ed54635a438925d575a78662aeaa293c2350702c4e20a7e8ab2bd34688981f5.bin"},{"sha":"7dd31a9267612db8b8b763f69027071a4783d7a8191fc2b222ace917e96184da","size":16777216,"url":"Build/7dd31a9267612db8b8b763f69027071a4783d7a8191fc2b222ace917e96184da.bin"},{"sha":"00effd83200f5096bd81b6273cca81b644b5a774c15d4f952e9fd1976ecb95a4","size":16777216,"url":"Build/00effd83200f5096bd81b6273cca81b644b5a774c15d4f952e9fd1976ecb95a4.bin"},{"sha":"b8bd0fbd7e762de1388296a3c35608d8191d9aac50f42327a12d2a54896d3ef1","size":16777216,"url":"Build/b8bd0fbd7e762de1388296a3c35608d8191d9aac50f42327a12d2a54896d3ef1.bin"},{"sha":"5eb2c2cdfc081547b989cf6a53dff6174634e48920f4ddbd0a787c6ca5d452a5","size":16777216,"url":"Build/5eb2c2cdfc081547b989cf6a53dff6174634e48920f4ddbd0a787c6ca5d452a5.bin"},{"sha":"a3dca202033d963fc2d9e9167fd50db4d3d7388bce8e94c0a42e6cfe72429cc5","size":16777216,"url":"Build/a3dca202033d963fc2d9e9167fd50db4d3d7388bce8e94c0a42e6cfe72429cc5.bin"},{"sha":"63dad1ff26662f0ca9f6435ef9750990856f4b2eab62f98505f86bc29cf47c8c","size":16777216,"url":"Build/63dad1ff26662f0ca9f6435ef9750990856f4b2eab62f98505f86bc29cf47c8c.bin"},{"sha":"036e718df82f89478a6dc37b72fa3fd7ccdf86fcdebd43791903ea3e7e4d5ec3","size":16777216,"url":"Build/036e718df82f89478a6dc37b72fa3fd7ccdf86fcdebd43791903ea3e7e4d5ec3.bin"},{"sha":"11a83688ae104a0a33cc58200f1779ea4b001f54305e6ecb141852843f62d252","size":16777216,"url":"Build/11a83688ae104a0a33cc58200f1779ea4b001f54305e6ecb141852843f62d252.bin"},{"sha":"ad52d25f137103ffcc83db7713c15efce64aaaa0e4eca32efbb987d8344790f0","size":16777216,"url":"Build/ad52d25f137103ffcc83db7713c15efce64aaaa0e4eca32efbb987d8344790f0.bin"},{"sha":"de45dde65b80c94ab009cf9479a644d8518fbf45fd43b7e55da0e57953b10c80","size":16777216,"url":"Build/de45dde65b80c94ab009cf9479a644d8518fbf45fd43b7e55da0e57953b10c80.bin"},{"sha":"6c93f7a7d0411c6c3becea2f78a6a94692a3a51101a9e3a4ab09ab75e9b84c40","size":16777216,"url":"Build/6c93f7a7d0411c6c3becea2f78a6a94692a3a51101a9e3a4ab09ab75e9b84c40.bin"},{"sha":"3b638249acd2bb326a4059c0b70531fe8231a619d1a01f0b4dfc9e45e619475a","size":5713466,"url":"Build/3b638249acd2bb326a4059c0b70531fe8231a619d1a01f0b4dfc9e45e619475a.bin"}],"mime":"application/octet-stream"},"code":{"url":"Build/2b71a99fa304b2e9bec40b064a125acb44f0b5dc982335fddbf6d6a676e9594b.wasm","size":13252648,"unpacked":54015666,"fallback":true,"parts":[{"sha":"2b71a99fa304b2e9bec40b064a125acb44f0b5dc982335fddbf6d6a676e9594b","size":13252648,"url":"Build/2b71a99fa304b2e9bec40b064a125acb44f0b5dc982335fddbf6d6a676e9594b.bin"}],"mime":"application/wasm"}}</script>
+<script src="Build/d01e05fd04e091342905.player.js"></script>
+</body>
+</html>
